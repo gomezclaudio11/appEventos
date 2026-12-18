@@ -1,8 +1,11 @@
 import React from 'react';
+import { ContactQuoteForm } from "@/components/ContactQuoteForm";
 import { WHATSAPP_NUMBER } from '@/data/products';
 
 export default function ContactPage() {
-  const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('¡Hola! Me gustaría ponerme en contacto para coordinar un evento.')}`;
+    const directWhatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+    "¡Hola! Me gustaría ponerme en contacto para coordinar un evento."
+  )}`;
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16">
@@ -19,6 +22,8 @@ export default function ContactPage() {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center max-w-4xl mx-auto">
+        <ContactQuoteForm />
+        <div className="space-y-8">
         {/* Contact info card */}
         <div className="bg-white p-8 rounded-3xl border border-rose-100 shadow-lg space-y-6">
           <h3 className="text-2xl font-black text-gray-900">Canales de Atención</h3>
@@ -59,7 +64,7 @@ export default function ContactPage() {
 
           <div className="pt-4">
             <a
-              href={whatsappUrl}
+              href={directWhatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="w-full flex items-center justify-center gap-2 py-3.5 bg-green-600 hover:bg-green-700 text-white font-bold rounded-xl shadow-md transition-colors"
@@ -77,7 +82,7 @@ export default function ContactPage() {
           </p>
           <div className="pt-4">
             <a
-              href={whatsappUrl}
+              href={directWhatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-block px-6 py-3 bg-white text-rose-600 font-extrabold rounded-xl shadow-md hover:bg-rose-50 transition-colors"
@@ -87,6 +92,7 @@ export default function ContactPage() {
           </div>
         </div>
       </div>
+    </div>
     </div>
   );
 }

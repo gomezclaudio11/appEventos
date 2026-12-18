@@ -3,6 +3,7 @@
 import React, { useState, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { products, categories } from '@/data/products';
+import { filterProducts } from '@/lib/catalog';
 import ProductCard from '@/components/ProductCard';
 
 function CatalogContent() {
@@ -12,14 +13,7 @@ function CatalogContent() {
   const [selectedCategory, setSelectedCategory] = useState(categoryParam || 'todos');
   const [searchQuery, setSearchQuery] = useState('');
 
-  const filteredProducts = products.filter((product) => {
-    const matchesCategory =
-      selectedCategory === 'todos' || product.categorySlug === selectedCategory;
-    const matchesSearch =
-      product.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      product.description.toLowerCase().includes(searchQuery.toLowerCase());
-    return matchesCategory && matchesSearch;
-  });
+  const filteredProducts = filterProducts(products, selectedCategory, searchQuery);
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
